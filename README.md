@@ -43,3 +43,26 @@ Tasks are saved in your browser's local storage on your own computer. Nothing is
 - **Export** downloads a JSON copy of all your tasks.
 - **Import** merges a JSON copy into your current tasks without creating duplicates.
 - In Chrome or Edge, **Set backup file** picks a file that the page overwrites once a day while it's open after 18:00. Other browsers download a new file each day instead.
+
+## Voice dictation
+
+Serve the app over localhost or HTTPS. For local use, run
+`python3 -m http.server 8765 --bind 127.0.0.1` and open
+`http://127.0.0.1:8765/`.
+
+Set the app direction to RTL for Persian or LTR for English. Click the round
+record button inside the task field and grant microphone access. The transcript
+appears as you speak. Click the square stop button inside the field
+to finish, then edit the text or press Enter to save it.
+
+The runtime and both language models are bundled in `tinyasr-assets/`
+(about 68 MiB total). The browser loads them from the same server as the app,
+so local dictation works without internet access. Audio stays in the browser.
+
+Bundled assets and upstream sources:
+
+- `tinyasr.wasm` comes from the
+  [TinyASR source revision](https://github.com/dkaraush/tinyasr/tree/8bdecc4d2bdd3eb53f3c7961372f8b102ea86dd0).
+- The Persian and English language packs and the voice activity detector come
+  from the [Telegram TinyASR model revision](https://huggingface.co/TelegramMessenger/TinyASR/tree/fd84d0d9d53869464859e521b7e783ddae89f056/models).
+  See [LICENSE](tinyasr-assets/LICENSE).
