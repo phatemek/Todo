@@ -2,7 +2,11 @@
 
 A minimal, offline todo list with nested subtasks, in a single HTML file.
 
-No account, no server, no install. Download `index.html`, open it in your browser, and start typing.
+No account, no server, no install.
+
+**[Open Todo →](https://phatemek.github.io/Todo/)**
+
+Or download `index.html` and open it in your browser to use it fully offline.
 
 ## Features
 
